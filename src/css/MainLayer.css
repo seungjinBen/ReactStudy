@@ -1,0 +1,20 @@
+.main-layer {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+}
+
+.main-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.main-pgm {
+  font-size: 16px;
+}
+
+.main-table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+

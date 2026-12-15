@@ -1,0 +1,23 @@
+import { cn } from "cn";
+
+function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="skeleton"
+      className={cn("animate-pulse rounded-md bg-muted", className)}
+      {...props}
+    />
+  );
+}
+
+export function SkeletonText() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Skeleton className="h-4 w-3/4" />
+      <Skeleton className="h-4 w-3/4" />
+      <Skeleton className="h-4 w-3/4" />
+    </div>
+  );
+}
+
+export default SkeletonText;
