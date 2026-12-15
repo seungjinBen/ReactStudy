@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useVideo } from "./hooks/useVideo";
 
 import ChannelCard from "./ChannelCard"; // 추가
+import LikeButton from "./LikeButton";
 
 export default function MoreVideo() {
   const { videoId = "" } = useParams();
@@ -20,6 +21,9 @@ export default function MoreVideo() {
         allowFullScreen
       />
       <h1 className="mt-4 text-xl font-bold">{video.snippet.title}</h1>
+      <div className="mt-3">
+        <LikeButton video={video} />
+      </div>
       <ChannelCard channelId={video.snippet.channelId} />
       <p className="mt-4 p-4 rounded-xl bg-gray-100 text-sm whitespace-pre-wrap">
         {video.snippet.description}

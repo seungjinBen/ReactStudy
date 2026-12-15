@@ -1,6 +1,7 @@
 import AppYoutube from "@/AppYoutube";
 import ItemList from "@/components/youtube/ItemList";
 import MoreVideo from "@/components/youtube/MoreVideo";
+import MyPage from "@/components/youtube/MyPage";
 
 import { createBrowserRouter } from "react-router-dom";
 
@@ -15,8 +16,12 @@ export const youtubeRouter = createBrowserRouter([
         element: <ItemList />,
       },
       {
-        path: "video/more",
+        path: "watch/:videoId",
         element: <MoreVideo />,
+      },
+      {
+        path: "me",
+        element: <MyPage />,
       },
     ],
   },

@@ -5,11 +5,15 @@ type Props = {
 };
 
 export default function ChannelCard({ channelId }: Props) {
-  const { data: channel, isLoading } = useChannel(channelId);
+  const { data: channel, isLoading, isError } = useChannel(channelId);
 
   if (isLoading) {
     return <div className="mt-4 h-20 rounded-xl bg-gray-100 animate-pulse" />;
   }
+  if (isError)
+    return (
+      <p className="mt-4 text-sm text-red-500">채널 정보를 불러오지 못했어요</p>
+    );
   if (!channel) return null;
 
   const { title, customUrl, description, publishedAt, thumbnails } =

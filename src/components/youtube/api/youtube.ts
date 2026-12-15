@@ -1,30 +1,59 @@
+import axios from "axios";
 import type { Channel, SearchItem, Video } from "../types";
 
+const API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
+
+const youtube = axios.create({
+  baseURL: "https://youtube.googleapis.com/youtube/v3",
+  params: { key: API_KEY },
+});
+
 export async function getVideos(keyword?: string): Promise<Video[]> {
-  const url = keyword ? "/data/keywordVideo.json" : "/data/hotVideo.json";
-
-  const res = await fetch(url);
-  const json = await res.json();
-
+  // const url = keyword ? "/data/keywordVideo.json" : "/data/hotVideo.json";
   if (keyword) {
-    return json.items.map((item: SearchItem) => ({
+    const { data } = await youtube.get<{ items: SearchItem[] }>("/search", {
+      params: {
+        part: "snippet",
+        maxResults: 25,
+        type: "video",
+        q: keyword,
+      },
+    });
+
+    return data.items.map((item) => ({
       ...item,
       id: item.id.videoId,
     }));
   }
-  return json.items;
+
+  const { data } = await youtube.get<{ items: Video[] }>("/videos", {
+    params: {
+      part: "snippet",
+      chart: "mostPopular",
+      maxResults: 25,
+      regionCode: "KR",
+    },
+  });
+  return data.items;
 }
 
 export async function getVideo(videoId: string): Promise<Video | null> {
-  const hot = await getVideos();
-  const searched = await getVideos("search");
-  const all = [...hot, ...searched];
-
-  return all.find((video) => video.id === videoId) ?? null;
+  const { data } = await youtube.get<{ items: Video[] }>("/videos", {
+    params: {
+      part: "snippet",
+      id: videoId,
+    },
+  });
+  return data.items[0] ?? null;
 }
 
+// 영상 클릭시 일단은, 고정된 채널값의 상세데이터를 반환.
 export async function getChannel(channelId: string): Promise<Channel | null> {
-  const res = await fetch(`/data/moreChannel.json?id=${channelId}`);
-  const json = await res.json();
-  return json.items[0] ?? null;
+  const { data } = await youtube.get<{ items: Channel[] }>("/channels", {
+    params: {
+      part: "snippet",
+      id: channelId,
+    },
+  });
+  return data.items[0] ?? null;
 }

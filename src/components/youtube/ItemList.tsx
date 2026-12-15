@@ -1,7 +1,12 @@
+import { useEffect } from "react";
+import { getUsers } from "./api/users";
 import { useVideos } from "./hooks/useVideo";
 import { useNavigate, useParams } from "react-router-dom";
 
 export default function ItemList() {
+  useEffect(() => {
+    getUsers().then(console.log).catch(console.error);
+  }, []);
   const { keyword } = useParams();
   const navigate = useNavigate();
   const { data, isLoading, isError } = useVideos(keyword);
