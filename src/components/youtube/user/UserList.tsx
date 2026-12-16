@@ -1,6 +1,6 @@
-import { getUsers } from "./api/users";
+import { getUsers } from "../api/users";
 import { useQuery } from "@tanstack/react-query";
-import { useUser } from "./context/UserContext";
+import { useUser } from "../context/UserContext";
 import { createPortal } from "react-dom";
 
 type Props = { onClose: () => void };

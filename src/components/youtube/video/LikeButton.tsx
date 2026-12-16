@@ -1,9 +1,11 @@
 import { FaHeart, FaRegHeart } from "react-icons/fa";
-import { useIsLiked, useToggleLike } from "./hooks/useLikes";
-import { useUser } from "./context/UserContext";
-import type { Video } from "./types";
+import { useIsLiked, useToggleLike } from "../hooks/useLikes";
+import { useUser } from "../context/UserContext";
+import type { Video } from "../types";
 
-export default function LikeButton({ video }: { video: Video }) {
+type Props = { video: Video; compact?: boolean };
+
+export default function LikeButton({ video, compact = false }: Props) {
   const { user } = useUser();
   const { data: liked = false } = useIsLiked(video.id);
   const { mutate, isPending } = useToggleLike(video);
@@ -15,7 +17,24 @@ export default function LikeButton({ video }: { video: Video }) {
     }
     mutate(liked);
   };
-
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={handleClick}
+        disabled={isPending}
+        aria-label={liked ? "좋아요 취소" : "좋아요"}
+        className="shrink-0 flex items-center justify-center size-10 rounded-full text-2xl
+                   transition hover:bg-white/10 active:scale-90 disabled:opacity-50"
+      >
+        {liked ? (
+          <FaHeart className="text-red-500" />
+        ) : (
+          <FaRegHeart className="text-white/80" />
+        )}
+      </button>
+    );
+  }
   return (
     <button
       type="button"

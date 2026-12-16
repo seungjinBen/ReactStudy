@@ -6,14 +6,6 @@ import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
-type Props = {
-  menuList: MenuNode[];
-  selectedId?: string;
-  onSelect: (menu: MenuNode) => void;
-  isLoading: boolean;
-  error: string;
-};
-
 function SideMenu() {
   const fetchMenus = async (): Promise<MenuNode[]> => {
     const { data } = await axios.get<MenuNode[]>("/api/menus/portal2");

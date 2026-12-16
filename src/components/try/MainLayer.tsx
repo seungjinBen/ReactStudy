@@ -1,4 +1,4 @@
-import type { MenuNode } from "../type/menu";
+import type { MenuNode } from "../../type/menu";
 import "../css/MainLayer.css";
 
 type Props = {
