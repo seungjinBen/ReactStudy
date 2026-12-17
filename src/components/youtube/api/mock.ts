@@ -1,16 +1,9 @@
-import type { Channel, SearchItem, Video } from "../types";
+import type { Channel, Video } from "../types";
 
 export async function getVideos(keyword?: string): Promise<Video[]> {
   const url = keyword ? "/data/keywordVideo.json" : "/data/hotVideo.json";
   const res = await fetch(url);
   const json = await res.json();
-
-  if (keyword) {
-    return json.items.map((item: SearchItem) => ({
-      ...item,
-      id: item.id.videoId,
-    }));
-  }
   return json.items;
 }
 

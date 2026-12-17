@@ -4,14 +4,13 @@ import VideoPlayer from "./VideoPlayer";
 import NextMusic from "./NextMusic";
 
 type Props = {
-  videoId: string | null;
+  currentId: string | null;
   onSelect: (id: string) => void;
 };
 
-export default function PlayerPanel({ videoId, onSelect }: Props) {
+export default function PlayerPanel({ currentId, onSelect }: Props) {
   // 홈 목록 (ItemList와 같은 key → 캐시 재사용, 추가 호출 없음)
   const { data: videos = [] } = useVideos();
-  const currentId = videoId ?? videos[0]?.id;
 
   // 현재 곡의 위치를 찾아서 그 뒤부터 자르기
   const index = videos.findIndex((v) => v.id === currentId);
@@ -22,21 +21,10 @@ export default function PlayerPanel({ videoId, onSelect }: Props) {
   }
 
   return (
-    <>
-      <div className="absolute inset-0 -z-10">
-        <img
-          key={currentId}
-          src={`https://i.ytimg.com/vi/${currentId}/hqdefault.jpg`}
-          alt=""
-          className="size-full object-cover scale-125 blur-3xl animate-in fade-in duration-700"
-        />
-        <div className="absolute inset-0 bg-black/55" />
-      </div>
-      <div className="flex flex-col gap-10">
-        <PlayerContent key={currentId} videoId={currentId} />
-        <NextMusic videos={upNext} onSelect={onSelect} />
-      </div>
-    </>
+    <div className="flex flex-col gap-14">
+      <PlayerContent key={currentId} videoId={currentId} />
+      <NextMusic videos={upNext} onSelect={onSelect} />
+    </div>
   );
 }
 

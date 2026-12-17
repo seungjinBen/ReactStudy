@@ -1,60 +1,62 @@
 import { useVideos } from "../hooks/useVideo";
 import { useParams, useOutletContext } from "react-router-dom";
 import type { LayoutContext } from "@/AppYoutube";
-import { formatAgo, formatDuration } from "@/lib/utils";
+import { formatDuration } from "@/lib/utils";
+import { FaPlay } from "react-icons/fa";
 
 export default function ItemList() {
   const { keyword } = useParams();
-  const { data, isLoading, isError } = useVideos(keyword);
-  const { selectVideo } = useOutletContext<LayoutContext>();
+  const { data = [], isLoading, isError } = useVideos(keyword);
+  const { selectVideo, currentId } = useOutletContext<LayoutContext>();
 
   if (isLoading) return <p>로딩 중...</p>;
   if (isError) return <p>에러</p>;
 
+  const activeId = currentId ?? (keyword ? null : data[0]?.id);
+
   return (
-    <div className="px-6 py-6">
-      {keyword && (
-        <h2 className="mb-4 text-lg font-bold">"{keyword}" 검색 결과</h2>
-      )}
-      <ul className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {data?.map((video) => (
-          <li
-            key={video.id}
-            onClick={() => selectVideo(video.id)}
-            className="group relative isolate flex flex-col gap-3 cursor-pointer
-           before:absolute before:-inset-2 before:-z-10 before:rounded-2xl
-           before:bg-black/10 before:opacity-0 before:transition-opacity
-           hover:before:opacity-100"
-          >
-            <div className="relative">
-              <img
-                src={video.snippet.thumbnails.medium.url}
-                alt={video.snippet.title}
-                className="w-full object-cover rounded-xl"
-              />
-              {video.contentDetails?.duration && (
-                <span
-                  className="absolute bottom-1.5 right-1.5 px-1 py-0.5 rounded
-                     bg-black/80 text-white text-xs font-semibold"
-                >
-                  {formatDuration(video.contentDetails.duration)}
-                </span>
-              )}
-            </div>
-            <div>
-              <h3 className="font-semibold line-clamp-2">
-                {video.snippet.title}
-              </h3>
-              <p className="mt-1 text-sm text-gray-500">
-                {video.snippet.channelTitle}
-              </p>
-              <p className="text-sm text-gray-500">
-                {formatAgo(video.snippet.publishedAt)}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <div className="flex flex-col h-full pt-4">
+      <ol className="flex-1 overflow-y-auto [scrollbar-width:thin]">
+        {data.map((video, i) => {
+          const active = video.id === activeId;
+          return (
+            <li
+              key={video.id}
+              onClick={() => selectVideo(video.id)}
+              className={`grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 mx-3 px-4 py-3.5
+              rounded-xl cursor-pointer transition-all duration-200
+              ${
+                active
+                  ? "bg-black/20 text-white font-semibold"
+                  : "text-white/40 hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              {/* 번호 / ▶ */}
+              <span className="flex justify-center text-base tabular-nums">
+                {active ? (
+                  <FaPlay className="text-sm" />
+                ) : (
+                  <span className="opacity-60">{i + 1}</span>
+                )}
+              </span>
+
+              {/* 제목 */}
+              <div className="min-w-0">
+                <p className="text-base truncate" title={video.snippet.title}>
+                  {video.snippet.title}
+                </p>
+              </div>
+
+              {/* 시간 */}
+              <span className="text-base tabular-nums opacity-70">
+                {video.contentDetails?.duration
+                  ? formatDuration(video.contentDetails.duration)
+                  : "-"}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

@@ -18,8 +18,8 @@ export default function NextMusic({ videos, onSelect }: Props) {
   };
 
   return (
-    <section>
-      <h3 className="mb-2 text-lg text-white/90 font-bold">다음 재생될 음악</h3>
+    <section className="w-full max-w-4xl mx-auto">
+      <h3 className="mb-2 text-xl text-white/90 font-bold">Next Music</h3>
 
       <div className="group/chart relative">
         <ul
@@ -35,9 +35,9 @@ export default function NextMusic({ videos, onSelect }: Props) {
                 className="flex items-end shrink-0 snap-start cursor-pointer
                            transition-transform duration-300 hover:-translate-y-2"
               >
-                {/* 순위 숫자 (속이 빈 외곽선 글씨) */}
+                {/* 순위 숫자 */}
                 <span
-                  className="relative z-10 -mr-6 text-7xl font-black leading-[0.8]
+                  className="relative z-10 -mr-6 text-5xl font-black leading-[0.8]
                              text-transparent [-webkit-text-stroke:2px_rgba(255,255,255,0.7)]
                              [paint-order:stroke_fill]"
                 >
@@ -48,7 +48,7 @@ export default function NextMusic({ videos, onSelect }: Props) {
                 <img
                   src={video.snippet.thumbnails.medium.url}
                   alt={video.snippet.title}
-                  className="w-36 aspect-[2/3] object-cover rounded-lg shadow-lg"
+                  className="w-36 aspect-[3/4] object-cover rounded-lg shadow-lg"
                 />
               </li>
             );
